@@ -146,7 +146,7 @@ graph TD
 ---
 
 ## 项目结构
-
+```text
 Smart_Voyage/
 ├── app.py # Streamlit 前端
 ├── main.py # 主控编排层
@@ -173,6 +173,7 @@ Smart_Voyage/
 │
 ├── logs/ # 服务日志目录（运行时生成）
 └── README.md
+```
 
 ---
 
