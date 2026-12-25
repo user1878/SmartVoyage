@@ -1,0 +1,45 @@
+
+============================================================
+启动 mcp_weather @ 2026-11-29 21:02:56
+============================================================
+2026-11-29 21:02:57,473 - Smart_Voyage - INFO - 服务器名称: Weather_MCP
+2026-11-29 21:02:57,473 - Smart_Voyage - INFO - 服务器描述: 通过SQL语句查询指定城市天气，基于weather_data表
+2026-11-29 21:02:57,473 - Smart_Voyage - INFO - Weather_Mcp服务器已启动, 运行在http://127.0.0.1:8002
+
+============================================================
+启动 mcp_weather @ 2026-12-11 22:06:09
+============================================================
+2026-12-11 22:06:10,774 - Smart_Voyage - INFO - 服务器名称: Weather_MCP
+2026-12-11 22:06:10,774 - Smart_Voyage - INFO - 服务器描述: 通过SQL语句查询指定城市天气，基于weather_data表
+2026-12-11 22:06:10,774 - Smart_Voyage - INFO - Weather_Mcp服务器已启动, 运行在http://127.0.0.1:8002
+2026-12-11 22:18:20,054 - Smart_Voyage - INFO - 正在连接 MySQL 数据库travel_rag
+2026-12-11 22:18:20,301 - Smart_Voyage - INFO - 成功连接 MySQL 数据库travel_rag
+2026-12-11 22:18:20,301 - Smart_Voyage - INFO - 正在执行sql语句查询:SELECT city, fx_date, temp_max, temp_min, text_day, text_night, humidity, wind_dir_day, precip FROM weather_data WHERE city = '深圳' AND fx_date = '2026-12-12'
+2026-12-11 22:21:21,316 - Smart_Voyage - INFO - 正在连接 MySQL 数据库travel_rag
+2026-12-11 22:21:21,335 - Smart_Voyage - INFO - 成功连接 MySQL 数据库travel_rag
+2026-12-11 22:21:21,335 - Smart_Voyage - INFO - 正在执行sql语句查询:SELECT city, fx_date, temp_max, temp_min, text_day, text_night, humidity, wind_dir_day, precip FROM weather_data WHERE city = '北京' AND fx_date = '2026-12-12'
+2026-12-11 22:22:48,476 - Smart_Voyage - INFO - 正在连接 MySQL 数据库travel_rag
+2026-12-11 22:22:48,487 - Smart_Voyage - INFO - 成功连接 MySQL 数据库travel_rag
+2026-12-11 22:22:48,488 - Smart_Voyage - INFO - 正在执行sql语句查询:SELECT city, fx_date, temp_max, temp_min, text_day, text_night, humidity, wind_dir_day, precip FROM weather_data WHERE city = '深圳' AND fx_date = '2026-12-12'
+2026-12-11 22:27:57,321 - Smart_Voyage - INFO - 正在连接 MySQL 数据库travel_rag
+2026-12-11 22:27:57,339 - Smart_Voyage - INFO - 成功连接 MySQL 数据库travel_rag
+2026-12-11 22:27:57,340 - Smart_Voyage - INFO - 正在执行sql语句查询:SELECT city, fx_date, temp_max, temp_min, text_day, text_night, humidity, wind_dir_day, precip, wind_speed_day, uv_index, cloud FROM weather_data WHERE city = '深圳' AND fx_date = '2026-12-13'
+
+============================================================
+启动 mcp_weather @ 2026-12-23 22:31:57
+============================================================
+2026-12-23 22:31:58,960 - Smart_Voyage - INFO - 服务器名称: Weather_MCP
+2026-12-23 22:31:58,960 - Smart_Voyage - INFO - 服务器描述: 通过SQL语句查询指定城市天气，基于weather_data表
+2026-12-23 22:31:58,960 - Smart_Voyage - INFO - Weather_Mcp服务器已启动, 运行在http://127.0.0.1:8002
+2026-12-23 22:34:44,927 - Smart_Voyage - INFO - 正在连接 MySQL 数据库travel_rag
+2026-12-23 22:34:45,192 - Smart_Voyage - INFO - 成功连接 MySQL 数据库travel_rag
+2026-12-23 22:34:45,193 - Smart_Voyage - INFO - 正在执行sql语句查询:SELECT city, fx_date, temp_max, temp_min, text_day, text_night, humidity, wind_dir_day, precip FROM weather_data WHERE city = '北京' AND fx_date = '2026-12-24'
+2026-12-23 22:35:22,317 - Smart_Voyage - INFO - 正在连接 MySQL 数据库travel_rag
+2026-12-23 22:35:22,328 - Smart_Voyage - INFO - 成功连接 MySQL 数据库travel_rag
+2026-12-23 22:35:22,329 - Smart_Voyage - INFO - 正在执行sql语句查询:SELECT city, fx_date, temp_max, temp_min, text_day, text_night, humidity, wind_dir_day, precip FROM weather_data WHERE city = '上海' AND fx_date = '2026-12-24'
+2026-12-23 22:35:58,777 - Smart_Voyage - INFO - 正在连接 MySQL 数据库travel_rag
+2026-12-23 22:35:58,787 - Smart_Voyage - INFO - 成功连接 MySQL 数据库travel_rag
+2026-12-23 22:35:58,788 - Smart_Voyage - INFO - 正在执行sql语句查询:SELECT city, fx_date, temp_max, temp_min, text_day, text_night, humidity, wind_dir_day, precip FROM weather_data WHERE city = '深圳' AND fx_date = '2026-12-24'
+2026-12-23 22:36:52,681 - Smart_Voyage - INFO - 正在连接 MySQL 数据库travel_rag
+2026-12-23 22:36:52,693 - Smart_Voyage - INFO - 成功连接 MySQL 数据库travel_rag
+2026-12-23 22:36:52,693 - Smart_Voyage - INFO - 正在执行sql语句查询:SELECT city, fx_date, temp_max, temp_min, text_day, text_night, humidity, wind_dir_day, precip FROM weather_data WHERE city = '北京' AND fx_date = '2026-12-25'

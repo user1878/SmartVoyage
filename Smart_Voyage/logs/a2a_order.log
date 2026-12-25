@@ -1,0 +1,74 @@
+
+============================================================
+启动 a2a_order @ 2026-11-29 21:02:59
+============================================================
+2026-11-29 21:03:05,568 - Smart_Voyage - INFO - A2A 服务端名称: OrderAgent
+2026-11-29 21:03:05,568 - Smart_Voyage - INFO - A2A 服务端描述: 订票代理
+2026-11-29 21:03:05,568 - Smart_Voyage - INFO - A2A 服务端技能: [AgentSkill(name='order ticket', description='预定指定的票务，包括火车票，机票和演唱会门票', id='ae2bbb86-7d7f-40ad-8863-025127f438d1', tags=[], examples=['北京 到 上海 2025-11-15 火车票 二等座 1张', '上海 到 北京 2025-12-11 飞机票 公务舱 2张'], input_modes=['text/plain'], output_modes=['text/plain'])]
+2026-11-29 21:03:05,570 - Smart_Voyage - INFO - A2A 服务端已启动，运行在: http://localhost:5007
+Starting A2A server on http://127.0.0.1:5007/a2a
+Google A2A compatibility: Enabled
+ * Serving Flask app 'python_a2a.server.http'
+ * Debug mode: off
+INFO:werkzeug:[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5007
+INFO:werkzeug:[33mPress CTRL+C to quit[0m
+
+============================================================
+启动 a2a_order @ 2026-12-11 22:06:23
+============================================================
+2026-12-11 22:06:29,313 - Smart_Voyage - INFO - A2A 服务端名称: OrderAgent
+2026-12-11 22:06:29,313 - Smart_Voyage - INFO - A2A 服务端描述: 订票代理
+2026-12-11 22:06:29,313 - Smart_Voyage - INFO - A2A 服务端技能: [AgentSkill(name='order ticket', description='预定指定的票务，包括火车票，机票和演唱会门票', id='90501903-9808-4fa7-9475-fee6f7947a05', tags=[], examples=['北京 到 上海 2025-11-15 火车票 二等座 1张', '上海 到 北京 2025-12-11 飞机票 公务舱 2张'], input_modes=['text/plain'], output_modes=['text/plain'])]
+2026-12-11 22:06:29,313 - Smart_Voyage - INFO - A2A 服务端已启动，运行在: http://localhost:5007
+Starting A2A server on http://127.0.0.1:5007/a2a
+Google A2A compatibility: Enabled
+ * Serving Flask app 'python_a2a.server.http'
+ * Debug mode: off
+INFO:werkzeug:[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5007
+INFO:werkzeug:[33mPress CTRL+C to quit[0m
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 22:12:48] "GET /agent.json HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 22:17:00] "GET /agent.json HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 22:17:45] "GET /agent.json HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 22:22:15] "GET /agent.json HTTP/1.1" 200 -
+2026-12-11 22:24:37,929 - Smart_Voyage - INFO - 提取到用户需求: 订一张今天从广州到北京的火车票，座位随意
+2026-12-11 22:24:37,929 - Smart_Voyage - INFO - 正在查询余票信息
+2026-12-11 22:24:54,380 - Smart_Voyage - INFO - 查询到余票信息: 票务类型:train, 票务信息:[{'id': 4, 'departure_city': '广州', 'arrival_city': '北京', 'departure_time': '2026-12-11 23:30:00', 'arrival_time': '2026-12-12 05:30:00', 'train_number': 'G854', 'seat_type': '一等座', 'price': 721.96, 'remaining_seats': 207}]
+2026-12-11 22:24:54,380 - Smart_Voyage - INFO - 正在执行票务预定: 余票信息: 票务类型:train, 票务信息:[{'id': 4, 'departure_city': '广州', 'arrival_city': '北京', 'departure_time': '2026-12-11 23:30:00', 'arrival_time': '2026-12-12 05:30:00', 'train_number': 'G854', 'seat_type': '一等座', 'price': 721.96, 'remaining_seats': 207}] 用户需求: 订一张今天从广州到北京的火车票，座位随意
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8003/mcp "HTTP/1.1 200 OK"
+INFO:mcp.client.streamable_http:Received session ID: ec2f80ca796d4b36b8840fb5f0cb5d4d
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8003/mcp "HTTP/1.1 202 Accepted"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:8003/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8003/mcp "HTTP/1.1 200 OK"
+2026-12-11 22:24:54,518 - Smart_Voyage - INFO - 获取到工具列表: [StructuredTool(name='order_train', description='\n        根据用户提供的出发日期，车次号，座位类型，订票数量预定火车票\n        :param departure_date: 出发日期，例如 "2026-11-16"\n        :param train_number: 车次号，例如 "G346"\n        :param seat_type: 座位类型，例如 "二等座"\n        :param number: 订票数量\n        :return: 预定结果\n        ', args_schema={'properties': {'departure_date': {'title': 'Departure Date', 'type': 'string'}, 'train_number': {'title': 'Train Number', 'type': 'string'}, 'seat_type': {'title': 'Seat Type', 'type': 'string'}, 'number': {'title': 'Number', 'type': 'integer'}}, 'required': ['departure_date', 'train_number', 'seat_type', 'number'], 'title': 'order_trainArguments', 'type': 'object'}, response_format='content_and_artifact', coroutine=<function convert_mcp_tool_to_langchain_tool.<locals>.call_tool at 0x000001EE5AF477E0>), StructuredTool(name='order_flight', description='\n        根据用户提供的出发日期，航班号，座位类型，订票数量预定机票\n        :param departure_date: 出发日期，例如 "2026-11-16"\n        :param flight_number: 航班号，例如 "CA6557"\n        :param seat_type: 座位类型，例如 "经济舱"\n        :param number: 订票数量\n        :return: 预定结果\n        ', args_schema={'properties': {'departure_date': {'title': 'Departure Date', 'type': 'string'}, 'flight_number': {'title': 'Flight Number', 'type': 'string'}, 'seat_type': {'title': 'Seat Type', 'type': 'string'}, 'number': {'title': 'Number', 'type': 'integer'}}, 'required': ['departure_date', 'flight_number', 'seat_type', 'number'], 'title': 'order_flightArguments', 'type': 'object'}, response_format='content_and_artifact', coroutine=<function convert_mcp_tool_to_langchain_tool.<locals>.call_tool at 0x000001EE5AF47060>), StructuredTool(name='order_concert', description='\n        根据用户提供的开始日期，艺人，场所，座位类型，订票数量预定演唱会门票\n        :param start_date: 开始日期，例如 "2026-11-16"\n        :param artist: 艺人，例如 "周杰伦"\n        :param venue:  场所，例如 "上海体育馆"\n        :param seat_type: 座位类型，例如 "看台"\n        :param number: 订票数量\n        :return: 预定结果\n        ', args_schema={'properties': {'start_date': {'title': 'Start Date', 'type': 'string'}, 'artist': {'title': 'Artist', 'type': 'string'}, 'venue': {'title': 'Venue', 'type': 'string'}, 'seat_type': {'title': 'Seat Type', 'type': 'string'}, 'number': {'title': 'Number', 'type': 'integer'}}, 'required': ['start_date', 'artist', 'venue', 'seat_type', 'number'], 'title': 'order_concertArguments', 'type': 'object'}, response_format='content_and_artifact', coroutine=<function convert_mcp_tool_to_langchain_tool.<locals>.call_tool at 0x000001EE5AF47C40>)]
+INFO:httpx2:HTTP Request: POST http://localhost:11434/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8003/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://localhost:11434/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE http://127.0.0.1:8003/mcp "HTTP/1.1 200 OK"
+2026-12-11 22:25:07,667 - Smart_Voyage - INFO - 票务预定结果: 您的火车票已成功预订！
+- 日期：2026-12-11
+- 车次：G854（23:30 广州发车）
+- 座位：一等座
+- 数量：1张
+
+请提前携带有效身份证件，祝您旅途顺利！
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 22:25:07] "POST /tasks/send HTTP/1.1" 200 -
+
+============================================================
+启动 a2a_order @ 2026-12-23 22:32:10
+============================================================
+2026-12-23 22:32:16,292 - Smart_Voyage - INFO - A2A 服务端名称: OrderAgent
+2026-12-23 22:32:16,292 - Smart_Voyage - INFO - A2A 服务端描述: 订票代理
+2026-12-23 22:32:16,292 - Smart_Voyage - INFO - A2A 服务端技能: [AgentSkill(name='order ticket', description='预定指定的票务，包括火车票，机票和演唱会门票', id='46623bd8-191c-467b-9255-b15ba892a5f3', tags=[], examples=['北京 到 上海 2025-11-15 火车票 二等座 1张', '上海 到 北京 2025-12-11 飞机票 公务舱 2张'], input_modes=['text/plain'], output_modes=['text/plain'])]
+2026-12-23 22:32:16,292 - Smart_Voyage - INFO - A2A 服务端已启动，运行在: http://localhost:5007
+Starting A2A server on http://127.0.0.1:5007/a2a
+Google A2A compatibility: Enabled
+ * Serving Flask app 'python_a2a.server.http'
+ * Debug mode: off
+INFO:werkzeug:[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5007
+INFO:werkzeug:[33mPress CTRL+C to quit[0m
+INFO:werkzeug:127.0.0.1 - - [23/Dec/2026 22:32:50] "GET /agent.json HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [23/Dec/2026 23:12:06] "GET /agent.json HTTP/1.1" 200 -

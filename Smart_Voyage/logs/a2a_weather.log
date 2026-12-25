@@ -1,0 +1,187 @@
+
+============================================================
+启动 a2a_weather @ 2026-11-29 21:02:59
+============================================================
+2026-11-29 21:03:03,425 - Smart_Voyage - INFO - A2A服务器名称: WeatherQueryAgent
+2026-11-29 21:03:03,426 - Smart_Voyage - INFO - A2A服务器描述: 提供天气查询服务的代理
+2026-11-29 21:03:03,426 - Smart_Voyage - INFO - A2A服务器技能: [AgentSkill(name='execute weather query', description='执行天气SQL查询，返回查询结果，支持自然语言输入', id='3a543d82-a02d-4200-9eab-cf40951bf846', tags=[], examples=['北京 2026-11-20 天气', '上海未来5天', '今天天气如何'], input_modes=['text/plain'], output_modes=['text/plain'])]
+2026-11-29 21:03:03,427 - Smart_Voyage - INFO - A2A服务器已启动，运行在http://localhost:5005
+Starting A2A server on http://127.0.0.1:5005/a2a
+Google A2A compatibility: Enabled
+ * Serving Flask app 'python_a2a.server.http'
+ * Debug mode: off
+INFO:werkzeug:[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5005
+INFO:werkzeug:[33mPress CTRL+C to quit[0m
+
+============================================================
+启动 a2a_weather @ 2026-12-11 22:06:12
+============================================================
+2026-12-11 22:06:18,101 - Smart_Voyage - INFO - A2A服务器名称: WeatherQueryAgent
+2026-12-11 22:06:18,101 - Smart_Voyage - INFO - A2A服务器描述: 提供天气查询服务的代理
+2026-12-11 22:06:18,101 - Smart_Voyage - INFO - A2A服务器技能: [AgentSkill(name='execute weather query', description='执行天气SQL查询，返回查询结果，支持自然语言输入', id='66714925-a280-4b83-879a-caa302374e3a', tags=[], examples=['北京 2026-11-20 天气', '上海未来5天', '今天天气如何'], input_modes=['text/plain'], output_modes=['text/plain'])]
+2026-12-11 22:06:18,101 - Smart_Voyage - INFO - A2A服务器已启动，运行在http://localhost:5005
+Starting A2A server on http://127.0.0.1:5005/a2a
+Google A2A compatibility: Enabled
+ * Serving Flask app 'python_a2a.server.http'
+ * Debug mode: off
+INFO:werkzeug:[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5005
+INFO:werkzeug:[33mPress CTRL+C to quit[0m
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 22:12:44] "GET /agent.json HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 22:16:55] "GET /agent.json HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 22:17:41] "GET /agent.json HTTP/1.1" 200 -
+2026-12-11 22:18:13,319 - Smart_Voyage - INFO - 提取到用户查询: 深圳明天天气怎么样
+INFO:httpx2:HTTP Request: POST http://localhost:11434/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 22:18:19,870 - Smart_Voyage - INFO - 原始大模型响应: SELECT city, fx_date, temp_max, temp_min, text_day, text_night, humidity, wind_dir_day, precip FROM weather_data WHERE city = '深圳' AND fx_date = '2026-12-12'
+2026-12-11 22:18:19,871 - Smart_Voyage - INFO - 大模型生成SQL语句: {'status': 'sql', 'sql': "SELECT city, fx_date, temp_max, temp_min, text_day, text_night, humidity, wind_dir_day, precip FROM weather_data WHERE city = '深圳' AND fx_date = '2026-12-12'"}
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8002/mcp "HTTP/1.1 200 OK"
+INFO:mcp.client.streamable_http:Received session ID: b0e7f7b499784b24912272a8735bbfb1
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+2026-12-11 22:18:20,040 - Smart_Voyage - INFO - 成功连接到天气MCP服务端
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8002/mcp "HTTP/1.1 202 Accepted"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:8002/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8002/mcp "HTTP/1.1 200 OK"
+2026-12-11 22:18:20,050 - Smart_Voyage - INFO - 获取到工具列表: [StructuredTool(name='query_weather', description='\n        根据SQL语句查询weather_data表\n        :param sql: SQL语句\n        :return: 查询结果\n        ', args_schema={'properties': {'sql': {'title': 'Sql', 'type': 'string'}}, 'required': ['sql'], 'title': 'query_weatherArguments', 'type': 'object'}, response_format='content_and_artifact', coroutine=<function convert_mcp_tool_to_langchain_tool.<locals>.call_tool at 0x00000209D8FF3BA0>)]
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8002/mcp "HTTP/1.1 200 OK"
+2026-12-11 22:18:20,362 - Smart_Voyage - INFO - 成功获取到天气查询结果: {'status': 'success', 'data': [{'city': '深圳', 'fx_date': '2026-12-12', 'temp_max': 24, 'temp_min': 21, 'text_day': '阴', 'text_night': '阴', 'humidity': 82, 'wind_dir_day': '东风', 'precip': 0.5}]}
+INFO:httpx:HTTP Request: DELETE http://127.0.0.1:8002/mcp "HTTP/1.1 200 OK"
+2026-12-11 22:18:20,366 - Smart_Voyage - INFO - 天气MCP调用成功: [{'city': '深圳', 'fx_date': '2026-12-12', 'temp_max': 24, 'temp_min': 21, 'text_day': '阴', 'text_night': '阴', 'humidity': 82, 'wind_dir_day': '东风', 'precip': 0.5}]
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 22:18:20] "POST /tasks/send HTTP/1.1" 200 -
+2026-12-11 22:21:15,620 - Smart_Voyage - INFO - 提取到用户查询: 北京明天的天气怎么样
+INFO:httpx2:HTTP Request: POST http://localhost:11434/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 22:21:21,252 - Smart_Voyage - INFO - 原始大模型响应: SELECT city, fx_date, temp_max, temp_min, text_day, text_night, humidity, wind_dir_day, precip FROM weather_data WHERE city = '北京' AND fx_date = '2026-12-12'
+2026-12-11 22:21:21,252 - Smart_Voyage - INFO - 大模型生成SQL语句: {'status': 'sql', 'sql': "SELECT city, fx_date, temp_max, temp_min, text_day, text_night, humidity, wind_dir_day, precip FROM weather_data WHERE city = '北京' AND fx_date = '2026-12-12'"}
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8002/mcp "HTTP/1.1 200 OK"
+INFO:mcp.client.streamable_http:Received session ID: da6650a3354c4c1a8f277a01a724a863
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+2026-12-11 22:21:21,302 - Smart_Voyage - INFO - 成功连接到天气MCP服务端
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8002/mcp "HTTP/1.1 202 Accepted"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:8002/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8002/mcp "HTTP/1.1 200 OK"
+2026-12-11 22:21:21,312 - Smart_Voyage - INFO - 获取到工具列表: [StructuredTool(name='query_weather', description='\n        根据SQL语句查询weather_data表\n        :param sql: SQL语句\n        :return: 查询结果\n        ', args_schema={'properties': {'sql': {'title': 'Sql', 'type': 'string'}}, 'required': ['sql'], 'title': 'query_weatherArguments', 'type': 'object'}, response_format='content_and_artifact', coroutine=<function convert_mcp_tool_to_langchain_tool.<locals>.call_tool at 0x00000209D8FF2840>)]
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8002/mcp "HTTP/1.1 200 OK"
+2026-12-11 22:21:21,344 - Smart_Voyage - INFO - 成功获取到天气查询结果: {'status': 'success', 'data': [{'city': '北京', 'fx_date': '2026-12-12', 'temp_max': 0, 'temp_min': -4, 'text_day': '阴', 'text_night': '阴', 'humidity': 81, 'wind_dir_day': '东风', 'precip': 2.3}]}
+INFO:httpx:HTTP Request: DELETE http://127.0.0.1:8002/mcp "HTTP/1.1 200 OK"
+2026-12-11 22:21:21,349 - Smart_Voyage - INFO - 天气MCP调用成功: [{'city': '北京', 'fx_date': '2026-12-12', 'temp_max': 0, 'temp_min': -4, 'text_day': '阴', 'text_night': '阴', 'humidity': 81, 'wind_dir_day': '东风', 'precip': 2.3}]
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 22:21:21] "POST /tasks/send HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 22:22:11] "GET /agent.json HTTP/1.1" 200 -
+2026-12-11 22:22:42,343 - Smart_Voyage - INFO - 提取到用户查询: 深圳明天天气如何
+INFO:httpx2:HTTP Request: POST http://localhost:11434/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 22:22:48,446 - Smart_Voyage - INFO - 原始大模型响应: SELECT city, fx_date, temp_max, temp_min, text_day, text_night, humidity, wind_dir_day, precip FROM weather_data WHERE city = '深圳' AND fx_date = '2026-12-12'
+2026-12-11 22:22:48,447 - Smart_Voyage - INFO - 大模型生成SQL语句: {'status': 'sql', 'sql': "SELECT city, fx_date, temp_max, temp_min, text_day, text_night, humidity, wind_dir_day, precip FROM weather_data WHERE city = '深圳' AND fx_date = '2026-12-12'"}
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8002/mcp "HTTP/1.1 200 OK"
+INFO:mcp.client.streamable_http:Received session ID: b5a94aef5ff441d79bc4af81d4656126
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+2026-12-11 22:22:48,462 - Smart_Voyage - INFO - 成功连接到天气MCP服务端
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8002/mcp "HTTP/1.1 202 Accepted"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:8002/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8002/mcp "HTTP/1.1 200 OK"
+2026-12-11 22:22:48,473 - Smart_Voyage - INFO - 获取到工具列表: [StructuredTool(name='query_weather', description='\n        根据SQL语句查询weather_data表\n        :param sql: SQL语句\n        :return: 查询结果\n        ', args_schema={'properties': {'sql': {'title': 'Sql', 'type': 'string'}}, 'required': ['sql'], 'title': 'query_weatherArguments', 'type': 'object'}, response_format='content_and_artifact', coroutine=<function convert_mcp_tool_to_langchain_tool.<locals>.call_tool at 0x00000209D8FF3EC0>)]
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8002/mcp "HTTP/1.1 200 OK"
+2026-12-11 22:22:48,492 - Smart_Voyage - INFO - 成功获取到天气查询结果: {'status': 'success', 'data': [{'city': '深圳', 'fx_date': '2026-12-12', 'temp_max': 24, 'temp_min': 21, 'text_day': '阴', 'text_night': '阴', 'humidity': 82, 'wind_dir_day': '东风', 'precip': 0.5}]}
+INFO:httpx:HTTP Request: DELETE http://127.0.0.1:8002/mcp "HTTP/1.1 200 OK"
+2026-12-11 22:22:48,495 - Smart_Voyage - INFO - 天气MCP调用成功: [{'city': '深圳', 'fx_date': '2026-12-12', 'temp_max': 24, 'temp_min': 21, 'text_day': '阴', 'text_night': '阴', 'humidity': 82, 'wind_dir_day': '东风', 'precip': 0.5}]
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 22:22:48] "POST /tasks/send HTTP/1.1" 200 -
+2026-12-11 22:27:48,498 - Smart_Voyage - INFO - 提取到用户查询: 深圳12月13日的天气如何，适合出行吗
+INFO:httpx2:HTTP Request: POST http://localhost:11434/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 22:27:57,267 - Smart_Voyage - INFO - 原始大模型响应: SELECT city, fx_date, temp_max, temp_min, text_day, text_night, humidity, wind_dir_day, precip, wind_speed_day, uv_index, cloud FROM weather_data WHERE city = '深圳' AND fx_date = '2026-12-13'
+2026-12-11 22:27:57,267 - Smart_Voyage - INFO - 大模型生成SQL语句: {'status': 'sql', 'sql': "SELECT city, fx_date, temp_max, temp_min, text_day, text_night, humidity, wind_dir_day, precip, wind_speed_day, uv_index, cloud FROM weather_data WHERE city = '深圳' AND fx_date = '2026-12-13'"}
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8002/mcp "HTTP/1.1 200 OK"
+INFO:mcp.client.streamable_http:Received session ID: 57bbde2d9f114b1b91d4d753a4b94c45
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+2026-12-11 22:27:57,307 - Smart_Voyage - INFO - 成功连接到天气MCP服务端
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8002/mcp "HTTP/1.1 202 Accepted"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:8002/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8002/mcp "HTTP/1.1 200 OK"
+2026-12-11 22:27:57,318 - Smart_Voyage - INFO - 获取到工具列表: [StructuredTool(name='query_weather', description='\n        根据SQL语句查询weather_data表\n        :param sql: SQL语句\n        :return: 查询结果\n        ', args_schema={'properties': {'sql': {'title': 'Sql', 'type': 'string'}}, 'required': ['sql'], 'title': 'query_weatherArguments', 'type': 'object'}, response_format='content_and_artifact', coroutine=<function convert_mcp_tool_to_langchain_tool.<locals>.call_tool at 0x00000209D8FF3B00>)]
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8002/mcp "HTTP/1.1 200 OK"
+2026-12-11 22:27:57,347 - Smart_Voyage - INFO - 成功获取到天气查询结果: {'status': 'success', 'data': [{'city': '深圳', 'fx_date': '2026-12-13', 'temp_max': 23, 'temp_min': 21, 'text_day': '阴', 'text_night': '阴', 'humidity': 86, 'wind_dir_day': '东风', 'precip': 2.3, 'wind_speed_day': 3, 'uv_index': 1, 'cloud': 57}]}
+INFO:httpx:HTTP Request: DELETE http://127.0.0.1:8002/mcp "HTTP/1.1 200 OK"
+2026-12-11 22:27:57,351 - Smart_Voyage - INFO - 天气MCP调用成功: [{'city': '深圳', 'fx_date': '2026-12-13', 'temp_max': 23, 'temp_min': 21, 'text_day': '阴', 'text_night': '阴', 'humidity': 86, 'wind_dir_day': '东风', 'precip': 2.3, 'wind_speed_day': 3, 'uv_index': 1, 'cloud': 57}]
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 22:27:57] "POST /tasks/send HTTP/1.1" 200 -
+
+============================================================
+启动 a2a_weather @ 2026-12-23 22:32:00
+============================================================
+2026-12-23 22:32:05,800 - Smart_Voyage - INFO - A2A服务器名称: WeatherQueryAgent
+2026-12-23 22:32:05,800 - Smart_Voyage - INFO - A2A服务器描述: 提供天气查询服务的代理
+2026-12-23 22:32:05,800 - Smart_Voyage - INFO - A2A服务器技能: [AgentSkill(name='execute weather query', description='执行天气SQL查询，返回查询结果，支持自然语言输入', id='e2be7b76-bbf1-4190-bc04-1328ee1f01a5', tags=[], examples=['北京 2026-11-20 天气', '上海未来5天', '今天天气如何'], input_modes=['text/plain'], output_modes=['text/plain'])]
+2026-12-23 22:32:05,801 - Smart_Voyage - INFO - A2A服务器已启动，运行在http://localhost:5005
+Starting A2A server on http://127.0.0.1:5005/a2a
+Google A2A compatibility: Enabled
+ * Serving Flask app 'python_a2a.server.http'
+ * Debug mode: off
+INFO:werkzeug:[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5005
+INFO:werkzeug:[33mPress CTRL+C to quit[0m
+INFO:werkzeug:127.0.0.1 - - [23/Dec/2026 22:32:46] "GET /agent.json HTTP/1.1" 200 -
+2026-12-23 22:34:38,169 - Smart_Voyage - INFO - 提取到用户查询: 明天北京天气如何
+INFO:httpx2:HTTP Request: POST http://localhost:11434/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-23 22:34:44,754 - Smart_Voyage - INFO - 原始大模型响应: SELECT city, fx_date, temp_max, temp_min, text_day, text_night, humidity, wind_dir_day, precip FROM weather_data WHERE city = '北京' AND fx_date = '2026-12-24'
+2026-12-23 22:34:44,754 - Smart_Voyage - INFO - 大模型生成SQL语句: {'status': 'sql', 'sql': "SELECT city, fx_date, temp_max, temp_min, text_day, text_night, humidity, wind_dir_day, precip FROM weather_data WHERE city = '北京' AND fx_date = '2026-12-24'"}
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8002/mcp "HTTP/1.1 200 OK"
+INFO:mcp.client.streamable_http:Received session ID: 264b8cc9a57f4c99b50dd97232f7ce01
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+2026-12-23 22:34:44,912 - Smart_Voyage - INFO - 成功连接到天气MCP服务端
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8002/mcp "HTTP/1.1 202 Accepted"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:8002/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8002/mcp "HTTP/1.1 200 OK"
+2026-12-23 22:34:44,923 - Smart_Voyage - INFO - 获取到工具列表: [StructuredTool(name='query_weather', description='\n        根据SQL语句查询weather_data表\n        :param sql: SQL语句\n        :return: 查询结果\n        ', args_schema={'properties': {'sql': {'title': 'Sql', 'type': 'string'}}, 'required': ['sql'], 'title': 'query_weatherArguments', 'type': 'object'}, response_format='content_and_artifact', coroutine=<function convert_mcp_tool_to_langchain_tool.<locals>.call_tool at 0x000001FF2BB23C40>)]
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8002/mcp "HTTP/1.1 200 OK"
+2026-12-23 22:34:45,240 - Smart_Voyage - INFO - 成功获取到天气查询结果: {'status': 'success', 'data': [{'city': '北京', 'fx_date': '2026-12-24', 'temp_max': -2, 'temp_min': -12, 'text_day': '晴', 'text_night': '晴', 'humidity': 59, 'wind_dir_day': '东北风', 'precip': 0.0}]}
+INFO:httpx:HTTP Request: DELETE http://127.0.0.1:8002/mcp "HTTP/1.1 200 OK"
+2026-12-23 22:34:45,243 - Smart_Voyage - INFO - 天气MCP调用成功: [{'city': '北京', 'fx_date': '2026-12-24', 'temp_max': -2, 'temp_min': -12, 'text_day': '晴', 'text_night': '晴', 'humidity': 59, 'wind_dir_day': '东北风', 'precip': 0.0}]
+INFO:werkzeug:127.0.0.1 - - [23/Dec/2026 22:34:45] "POST /tasks/send HTTP/1.1" 200 -
+2026-12-23 22:35:17,177 - Smart_Voyage - INFO - 提取到用户查询: 明天上海的天气如何
+INFO:httpx2:HTTP Request: POST http://localhost:11434/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-23 22:35:22,296 - Smart_Voyage - INFO - 原始大模型响应: SELECT city, fx_date, temp_max, temp_min, text_day, text_night, humidity, wind_dir_day, precip FROM weather_data WHERE city = '上海' AND fx_date = '2026-12-24'
+2026-12-23 22:35:22,296 - Smart_Voyage - INFO - 大模型生成SQL语句: {'status': 'sql', 'sql': "SELECT city, fx_date, temp_max, temp_min, text_day, text_night, humidity, wind_dir_day, precip FROM weather_data WHERE city = '上海' AND fx_date = '2026-12-24'"}
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8002/mcp "HTTP/1.1 200 OK"
+INFO:mcp.client.streamable_http:Received session ID: 72dd708e1b0046c3be485de488b73d7b
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+2026-12-23 22:35:22,309 - Smart_Voyage - INFO - 成功连接到天气MCP服务端
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8002/mcp "HTTP/1.1 202 Accepted"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:8002/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8002/mcp "HTTP/1.1 200 OK"
+2026-12-23 22:35:22,315 - Smart_Voyage - INFO - 获取到工具列表: [StructuredTool(name='query_weather', description='\n        根据SQL语句查询weather_data表\n        :param sql: SQL语句\n        :return: 查询结果\n        ', args_schema={'properties': {'sql': {'title': 'Sql', 'type': 'string'}}, 'required': ['sql'], 'title': 'query_weatherArguments', 'type': 'object'}, response_format='content_and_artifact', coroutine=<function convert_mcp_tool_to_langchain_tool.<locals>.call_tool at 0x000001FF2BB23D80>)]
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8002/mcp "HTTP/1.1 200 OK"
+2026-12-23 22:35:22,332 - Smart_Voyage - INFO - 成功获取到天气查询结果: {'status': 'success', 'data': [{'city': '上海', 'fx_date': '2026-12-24', 'temp_max': 8, 'temp_min': 2, 'text_day': '晴间多云', 'text_night': '晴间多云', 'humidity': 79, 'wind_dir_day': '北风', 'precip': 0.0}]}
+INFO:httpx:HTTP Request: DELETE http://127.0.0.1:8002/mcp "HTTP/1.1 200 OK"
+2026-12-23 22:35:22,335 - Smart_Voyage - INFO - 天气MCP调用成功: [{'city': '上海', 'fx_date': '2026-12-24', 'temp_max': 8, 'temp_min': 2, 'text_day': '晴间多云', 'text_night': '晴间多云', 'humidity': 79, 'wind_dir_day': '北风', 'precip': 0.0}]
+INFO:werkzeug:127.0.0.1 - - [23/Dec/2026 22:35:22] "POST /tasks/send HTTP/1.1" 200 -
+2026-12-23 22:35:53,531 - Smart_Voyage - INFO - 提取到用户查询: 明天深圳的天气如何
+INFO:httpx2:HTTP Request: POST http://localhost:11434/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-23 22:35:58,753 - Smart_Voyage - INFO - 原始大模型响应: SELECT city, fx_date, temp_max, temp_min, text_day, text_night, humidity, wind_dir_day, precip FROM weather_data WHERE city = '深圳' AND fx_date = '2026-12-24'
+2026-12-23 22:35:58,753 - Smart_Voyage - INFO - 大模型生成SQL语句: {'status': 'sql', 'sql': "SELECT city, fx_date, temp_max, temp_min, text_day, text_night, humidity, wind_dir_day, precip FROM weather_data WHERE city = '深圳' AND fx_date = '2026-12-24'"}
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8002/mcp "HTTP/1.1 200 OK"
+INFO:mcp.client.streamable_http:Received session ID: 6286e8a86dd649348b63407192ff7cd6
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+2026-12-23 22:35:58,768 - Smart_Voyage - INFO - 成功连接到天气MCP服务端
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8002/mcp "HTTP/1.1 202 Accepted"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:8002/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8002/mcp "HTTP/1.1 200 OK"
+2026-12-23 22:35:58,775 - Smart_Voyage - INFO - 获取到工具列表: [StructuredTool(name='query_weather', description='\n        根据SQL语句查询weather_data表\n        :param sql: SQL语句\n        :return: 查询结果\n        ', args_schema={'properties': {'sql': {'title': 'Sql', 'type': 'string'}}, 'required': ['sql'], 'title': 'query_weatherArguments', 'type': 'object'}, response_format='content_and_artifact', coroutine=<function convert_mcp_tool_to_langchain_tool.<locals>.call_tool at 0x000001FF2BB23EC0>)]
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8002/mcp "HTTP/1.1 200 OK"
+2026-12-23 22:35:58,793 - Smart_Voyage - INFO - 成功获取到天气查询结果: {'status': 'success', 'data': [{'city': '深圳', 'fx_date': '2026-12-24', 'temp_max': 20, 'temp_min': 12, 'text_day': '晴', 'text_night': '晴', 'humidity': 83, 'wind_dir_day': '东北风', 'precip': 0.0}]}
+INFO:httpx:HTTP Request: DELETE http://127.0.0.1:8002/mcp "HTTP/1.1 200 OK"
+2026-12-23 22:35:58,796 - Smart_Voyage - INFO - 天气MCP调用成功: [{'city': '深圳', 'fx_date': '2026-12-24', 'temp_max': 20, 'temp_min': 12, 'text_day': '晴', 'text_night': '晴', 'humidity': 83, 'wind_dir_day': '东北风', 'precip': 0.0}]
+INFO:werkzeug:127.0.0.1 - - [23/Dec/2026 22:35:58] "POST /tasks/send HTTP/1.1" 200 -
+2026-12-23 22:36:48,001 - Smart_Voyage - INFO - 提取到用户查询: 后天北京的天气如何
+INFO:httpx2:HTTP Request: POST http://localhost:11434/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-23 22:36:52,653 - Smart_Voyage - INFO - 原始大模型响应: SELECT city, fx_date, temp_max, temp_min, text_day, text_night, humidity, wind_dir_day, precip FROM weather_data WHERE city = '北京' AND fx_date = '2026-12-25'
+2026-12-23 22:36:52,654 - Smart_Voyage - INFO - 大模型生成SQL语句: {'status': 'sql', 'sql': "SELECT city, fx_date, temp_max, temp_min, text_day, text_night, humidity, wind_dir_day, precip FROM weather_data WHERE city = '北京' AND fx_date = '2026-12-25'"}
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8002/mcp "HTTP/1.1 200 OK"
+INFO:mcp.client.streamable_http:Received session ID: cd4b2db090c34c708fd098bec3e05e36
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+2026-12-23 22:36:52,671 - Smart_Voyage - INFO - 成功连接到天气MCP服务端
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8002/mcp "HTTP/1.1 202 Accepted"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:8002/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8002/mcp "HTTP/1.1 200 OK"
+2026-12-23 22:36:52,678 - Smart_Voyage - INFO - 获取到工具列表: [StructuredTool(name='query_weather', description='\n        根据SQL语句查询weather_data表\n        :param sql: SQL语句\n        :return: 查询结果\n        ', args_schema={'properties': {'sql': {'title': 'Sql', 'type': 'string'}}, 'required': ['sql'], 'title': 'query_weatherArguments', 'type': 'object'}, response_format='content_and_artifact', coroutine=<function convert_mcp_tool_to_langchain_tool.<locals>.call_tool at 0x000001FF2BB0FA60>)]
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8002/mcp "HTTP/1.1 200 OK"
+2026-12-23 22:36:52,698 - Smart_Voyage - INFO - 成功获取到天气查询结果: {'status': 'success', 'data': [{'city': '北京', 'fx_date': '2026-12-25', 'temp_max': -1, 'temp_min': -11, 'text_day': '阵雪', 'text_night': '阵雪', 'humidity': 61, 'wind_dir_day': '东北风', 'precip': 0.3}]}
+INFO:httpx:HTTP Request: DELETE http://127.0.0.1:8002/mcp "HTTP/1.1 200 OK"
+2026-12-23 22:36:52,701 - Smart_Voyage - INFO - 天气MCP调用成功: [{'city': '北京', 'fx_date': '2026-12-25', 'temp_max': -1, 'temp_min': -11, 'text_day': '阵雪', 'text_night': '阵雪', 'humidity': 61, 'wind_dir_day': '东北风', 'precip': 0.3}]
+INFO:werkzeug:127.0.0.1 - - [23/Dec/2026 22:36:52] "POST /tasks/send HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [23/Dec/2026 23:12:02] "GET /agent.json HTTP/1.1" 200 -

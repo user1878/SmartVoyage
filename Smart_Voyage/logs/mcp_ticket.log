@@ -1,0 +1,24 @@
+
+============================================================
+启动 mcp_ticket @ 2026-11-29 21:02:54
+============================================================
+2026-11-29 21:02:55,941 - Smart_Voyage - INFO - MCP服务器名称: TicketMCP
+2026-11-29 21:02:55,942 - Smart_Voyage - INFO - MCP服务器描述: 执行SQL语句查询票务，基于 train_tickets, flight_tickets, concert_tickets 表。
+2026-11-29 21:02:55,942 - Smart_Voyage - INFO - 服务器成功启动，运行在http://127.0.0.1:8001/mcp
+
+============================================================
+启动 mcp_ticket @ 2026-12-11 22:06:04
+============================================================
+2026-12-11 22:06:08,928 - Smart_Voyage - INFO - MCP服务器名称: TicketMCP
+2026-12-11 22:06:08,930 - Smart_Voyage - INFO - MCP服务器描述: 执行SQL语句查询票务，基于 train_tickets, flight_tickets, concert_tickets 表。
+2026-12-11 22:06:08,930 - Smart_Voyage - INFO - 服务器成功启动，运行在http://127.0.0.1:8001/mcp
+2026-12-11 22:24:53,992 - Smart_Voyage - INFO - 正在连接 MySQL 数据库travel_rag
+2026-12-11 22:24:54,103 - Smart_Voyage - INFO - 成功连接 MySQL 数据库travel_rag
+2026-12-11 22:24:54,103 - Smart_Voyage - INFO - 正在执行sql查询: SELECT id, departure_city, arrival_city, departure_time, arrival_time, train_number, seat_type, price, remaining_seats FROM train_tickets WHERE departure_city = '广州' AND arrival_city = '北京' AND DATE(departure_time) = '2026-12-11'
+
+============================================================
+启动 mcp_ticket @ 2026-12-23 22:31:53
+============================================================
+2026-12-23 22:31:57,226 - Smart_Voyage - INFO - MCP服务器名称: TicketMCP
+2026-12-23 22:31:57,227 - Smart_Voyage - INFO - MCP服务器描述: 执行SQL语句查询票务，基于 train_tickets, flight_tickets, concert_tickets 表。
+2026-12-23 22:31:57,227 - Smart_Voyage - INFO - 服务器成功启动，运行在http://127.0.0.1:8001/mcp

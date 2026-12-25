@@ -1,0 +1,67 @@
+
+============================================================
+启动 a2a_ticket @ 2026-11-29 21:02:59
+============================================================
+2026-11-29 21:03:03,465 - Smart_Voyage - INFO - A2A 服务器名称: TicketQueryAgent
+2026-11-29 21:03:03,465 - Smart_Voyage - INFO - A2A 服务器描述: 查询票务的代理，包括火车票，机票，演唱会门票
+2026-11-29 21:03:03,465 - Smart_Voyage - INFO - A2A 服务器技能: [AgentSkill(name='execute query ticket', description='执行票务查询', id='b28df9e2-9e9f-40ad-88f0-ea84652e641b', tags=[], examples=['北京 到 上海 2026-11-22 火车票 二等座 1张', '上海 到 北京 2026-11-23 飞机票 公务舱 2张'], input_modes=['text/plain'], output_modes=['text/plain'])]
+2026-11-29 21:03:03,467 - Smart_Voyage - INFO - A2A 服务器已启动，运行在: http://localhost:5006
+Starting A2A server on http://127.0.0.1:5006/a2a
+Google A2A compatibility: Enabled
+ * Serving Flask app 'python_a2a.server.http'
+ * Debug mode: off
+INFO:werkzeug:[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5006
+INFO:werkzeug:[33mPress CTRL+C to quit[0m
+
+============================================================
+启动 a2a_ticket @ 2026-12-11 22:06:18
+============================================================
+2026-12-11 22:06:22,780 - Smart_Voyage - INFO - A2A 服务器名称: TicketQueryAgent
+2026-12-11 22:06:22,780 - Smart_Voyage - INFO - A2A 服务器描述: 查询票务的代理，包括火车票，机票，演唱会门票
+2026-12-11 22:06:22,780 - Smart_Voyage - INFO - A2A 服务器技能: [AgentSkill(name='execute query ticket', description='执行票务查询', id='e3711c38-7406-4f7e-aef0-0319bcca4881', tags=[], examples=['北京 到 上海 2026-11-22 火车票 二等座 1张', '上海 到 北京 2026-11-23 飞机票 公务舱 2张'], input_modes=['text/plain'], output_modes=['text/plain'])]
+2026-12-11 22:06:22,780 - Smart_Voyage - INFO - A2A 服务器已启动，运行在: http://localhost:5006
+Starting A2A server on http://127.0.0.1:5006/a2a
+Google A2A compatibility: Enabled
+ * Serving Flask app 'python_a2a.server.http'
+ * Debug mode: off
+INFO:werkzeug:[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5006
+INFO:werkzeug:[33mPress CTRL+C to quit[0m
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 22:06:29] "GET /agent.json HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 22:12:46] "GET /agent.json HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 22:16:58] "GET /agent.json HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 22:17:43] "GET /agent.json HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 22:22:13] "GET /agent.json HTTP/1.1" 200 -
+INFO:httpx2:HTTP Request: POST http://localhost:11434/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 22:24:52,848 - Smart_Voyage - INFO - 提取到SQL语句: SELECT id, departure_city, arrival_city, departure_time, arrival_time, train_number, seat_type, price, remaining_seats FROM train_tickets WHERE departure_city = '广州' AND arrival_city = '北京' AND DATE(departure_time) = '2026-12-11'
+INFO:httpx:HTTP Request: POST http://localhost:8001/mcp "HTTP/1.1 200 OK"
+INFO:mcp.client.streamable_http:Received session ID: a55cfc40f16345e1a88942f098408f35
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+INFO:httpx:HTTP Request: GET http://localhost:8001/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://localhost:8001/mcp "HTTP/1.1 202 Accepted"
+INFO:httpx:HTTP Request: POST http://localhost:8001/mcp "HTTP/1.1 200 OK"
+2026-12-11 22:24:53,730 - Smart_Voyage - INFO - 获取到工具列表: [StructuredTool(name='query_ticket', description='\n        执行SQL语句查询票务，基于 train_tickets, flight_tickets, concert_tickets 表\n        :param sql: SQL语句\n        :return: 票务查询结果\n        ', args_schema={'properties': {'sql': {'title': 'Sql', 'type': 'string'}}, 'required': ['sql'], 'title': 'query_ticketArguments', 'type': 'object'}, response_format='content_and_artifact', coroutine=<function convert_mcp_tool_to_langchain_tool.<locals>.call_tool at 0x0000029D410A87C0>)]
+INFO:httpx:HTTP Request: POST http://localhost:8001/mcp "HTTP/1.1 200 OK"
+2026-12-11 22:24:54,119 - Smart_Voyage - INFO - 提取到票务信息: {'status': 'success', 'data': [{'id': 4, 'departure_city': '广州', 'arrival_city': '北京', 'departure_time': '2026-12-11 23:30:00', 'arrival_time': '2026-12-12 05:30:00', 'train_number': 'G854', 'seat_type': '一等座', 'price': 721.96, 'remaining_seats': 207}]}
+INFO:httpx:HTTP Request: DELETE http://localhost:8001/mcp "HTTP/1.1 200 OK"
+2026-12-11 22:24:54,375 - Smart_Voyage - INFO - 票务查询成功: 票务类型:train, 票务信息:[{'id': 4, 'departure_city': '广州', 'arrival_city': '北京', 'departure_time': '2026-12-11 23:30:00', 'arrival_time': '2026-12-12 05:30:00', 'train_number': 'G854', 'seat_type': '一等座', 'price': 721.96, 'remaining_seats': 207}]
+INFO:werkzeug:127.0.0.1 - - [11/Dec/2026 22:24:54] "POST /tasks/send HTTP/1.1" 200 -
+
+============================================================
+启动 a2a_ticket @ 2026-12-23 22:32:05
+============================================================
+2026-12-23 22:32:09,499 - Smart_Voyage - INFO - A2A 服务器名称: TicketQueryAgent
+2026-12-23 22:32:09,500 - Smart_Voyage - INFO - A2A 服务器描述: 查询票务的代理，包括火车票，机票，演唱会门票
+2026-12-23 22:32:09,500 - Smart_Voyage - INFO - A2A 服务器技能: [AgentSkill(name='execute query ticket', description='执行票务查询', id='c77a1fe8-d557-49aa-b9f4-08ba1cc25115', tags=[], examples=['北京 到 上海 2026-11-22 火车票 二等座 1张', '上海 到 北京 2026-11-23 飞机票 公务舱 2张'], input_modes=['text/plain'], output_modes=['text/plain'])]
+2026-12-23 22:32:09,500 - Smart_Voyage - INFO - A2A 服务器已启动，运行在: http://localhost:5006
+Starting A2A server on http://127.0.0.1:5006/a2a
+Google A2A compatibility: Enabled
+ * Serving Flask app 'python_a2a.server.http'
+ * Debug mode: off
+INFO:werkzeug:[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5006
+INFO:werkzeug:[33mPress CTRL+C to quit[0m
+INFO:werkzeug:127.0.0.1 - - [23/Dec/2026 22:32:16] "GET /agent.json HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [23/Dec/2026 22:32:48] "GET /agent.json HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [23/Dec/2026 23:12:04] "GET /agent.json HTTP/1.1" 200 -

@@ -1,0 +1,6 @@
+mcp_ticket:  python mcp_server/mcp_ticket_server.py
+mcp_weather: python mcp_server/mcp_weather_server.py
+mcp_order:   python mcp_server/mcp_order_server.py
+a2a_weather: python a2a_server/weather_server.py
+a2a_ticket:  python a2a_server/ticket_server.py
+a2a_order:   python a2a_server/order_server.py
