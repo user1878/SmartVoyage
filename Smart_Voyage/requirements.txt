@@ -1,0 +1,11 @@
+langchain>=1.4.7
+langchain-core
+langchain-openai
+langchain-mcp-adapters
+mcp
+python-a2a
+streamlit
+mysql-connector-python
+pydantic>=2.11,<2.14
+uvicorn
+httpx
